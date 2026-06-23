@@ -1,19 +1,22 @@
-CC = cc
-CFLAGS = -Wall -Wextra -std=c11 -O2 -Isrc
-LDFLAGS = -lm
+# Makefile for the C++ XOR neural network
+CXX      := g++
+CXXFLAGS := -std=c++11 -O2 -Wall -Wextra
+TARGET   := xor_nn
+SRCS     := src/main.cpp src/nn.cpp src/utils.cpp
+OBJS     := $(SRCS:.cpp=.o)
 
-SRC = src/matrix.c src/activations.c src/neural_net.c src/main.c
-BIN = c_neural_net
+all: $(TARGET)
 
-.PHONY: all clean run
+run: $(TARGET)
+	./$(TARGET)
 
-all: $(BIN)
+$(TARGET): $(OBJS)
+	$(CXX) $(CXXFLAGS) -o $@ $^
 
-$(BIN): $(SRC)
-	$(CC) $(CFLAGS) -o $@ $(SRC) $(LDFLAGS)
-
-run: $(BIN)
-	./$(BIN)
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(BIN)
+	rm -f $(OBJS) $(TARGET)
+
+.PHONY: all clean run
